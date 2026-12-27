@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل BMad للمبتدئين</title>
+<meta name="claude:search" content="دليل عربي مبسط لمنهج BMad Method بإصدارين v6 و v7 للمبتدئين. فيه خطوات الشغل اليومي، وبحث في الأوامر مع نسخها، ومثال عملي، وقائمة فحص قبل قفل المهمة.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#14232e;--mut:#526572;--line:#d5dfe5;--acc:#0b6e75;--wait:#b86e00;--ok:#1d7a45;--code:#e6eef1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f191f;--card:#18252d;--ink:#e6eef2;--mut:#9db0bb;--line:#2b3c46;--acc:#4fc3c9;--wait:#f0ac45;--ok:#5ecb8c;--code:#22333d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f191f;--card:#18252d;--ink:#e6eef2;--mut:#9db0bb;--line:#2b3c46;--acc:#4fc3c9;--wait:#f0ac45;--ok:#5ecb8c;--code:#22333d;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Cairo,Tahoma,sans-serif}
+main,nav div{max-width:760px;margin:auto;padding:0 18px}
+nav{position:sticky;top:env(safe-area-inset-top,0);background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav div{display:flex;gap:20px;overflow-x:auto;white-space:nowrap;padding-block:10px}
+a{color:var(--acc);text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.5;margin:36px 0 8px}h2{margin:52px 0 12px;font-size:1.4rem}
+p{margin:6px 0}.mut{color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.flow .box{border-top:6px solid var(--wait);margin:0}.flow .box+.box{border-top-color:var(--ok)}
+.flow b{font-size:1.7rem;direction:ltr;display:block;text-align:right}
+code{direction:ltr;unicode-bidi:isolate;background:var(--code);border-radius:6px;padding:1px 7px;font:.88em Consolas,monospace;overflow-wrap:anywhere}
+.cmd{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;background:var(--code);border-radius:8px;padding:8px 10px;margin:8px 0}
+.cmd span{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;unicode-bidi:plaintext;flex:1;font-family:Consolas,Cairo,monospace}
+button,input{font:inherit;color:inherit}
+button[aria-pressed=true]{background:var(--acc);color:var(--card)}
+button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc)}
+input[type=search]{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:10px 14px}summary{cursor:pointer;font-weight:600}
+label{display:flex;gap:10px;padding:8px 0;cursor:pointer}input[type=checkbox]{width:20px;height:20px;margin-top:6px;flex:none;accent-color:var(--ok)}
+#res{font-weight:800;color:var(--wait)}#res.ok{color:var(--ok)}
+footer{margin:40px 0;color:var(--mut);font-size:.9rem}
+button[aria-pressed=true]{background:var(--acc);color:var(--card)}
+header{background:linear-gradient(135deg,#0b6e75,#123b52);color:#fff;border-radius:18px;padding:4px 22px 22px;margin-top:20px}
+header .mut{color:#d5eef0}header .box{color:var(--ink)}header h1{margin-top:20px}
+h2{border-inline-start:5px solid var(--acc);padding-inline-start:12px}
+select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-inline-end:6px}
+textarea{width:100%}progress{width:100%;accent-color:var(--ok)}
+</style>
+</head>
+<body>
+<nav><div><button type="button" id="th" aria-label="تغيير المظهر">◐</button><a href="#wiz">ابدأ من هنا</a><a href="#what">يعني إيه</a><a href="#proof">الدليل</a><a href="#daily">اليوم</a><a href="#v6">البدء بـ v6</a><a href="#cmds">الأوامر</a><a href="#example">مثال</a><a href="#check">قبل ما تقفل</a></div></nav>
+<main>
+<header><h1>اشتغل بـ BMad، ومتصدقش «تم!» من غير دليل</h1>
+<p class="mut">دليل مبسط للمبتدئين للإصدارين 6.12.4 و v7. شرح اليوم والمثال لـ v7، ومتحدث لأوامر 7.3.</p>
+<div class="flow">
+<div class="box"><b>built</b>الـ AI كتب الكود واختبره وراجعه داخليًا وعمل Commit على جهازك.</div>
+<div class="box"><b>done</b>إنت راجعت واقتنعت، ووافقت تقفل التذكرة.</div>
+</div>
+
+</header>
+<h2 id="wiz">عايزة تعملي إيه؟</h2>
+<div class="box"><p><select id="wv" aria-label="الإصدار"><option value="7">v7</option><option value="6">v6.12.4</option></select>
+<select id="wt" aria-label="نوع المهمة"><option value="0">أصلح Bug أو تعديل صغير</option><option value="1">أضيف ميزة لمشروع شغال</option><option value="2">أبدأ مشروع جديد من الصفر</option></select></p>
+
+<p class="mut">انسخي الخطوة، نفذيها في شات جديد، وعلّمي عليها لما تخلص.</p><div id="wp"></div><progress id="wg" value="0" aria-label="التقدم"></progress></div>
+
+<h2 id="what">يعني إيه BMad؟</h2>
+<p>اختصار <span dir="ltr">Breakthrough Method for Agile AI-Driven Development</span>. منهج يخلي الذكاء الاصطناعي يشتغل معاك كفريق سوفت وير منظم، مش شات بيكتب كود عشوائي.</p>
+<p>الوكلاء بيحللوا ويخططوا ويبنوا ويختبروا، وإنت صاحب القرار. وابدأ بالخطوة المناسبة لحجم المهمة من غير خطوات زيادة.</p>
+
+<h2 id="proof">تعرف منين إن الشغل خلص صح؟</h2>
+<div id="pf"></div>
+
+<h2 id="daily">يومك بالترتيب</h2>
+<div id="day"></div>
+<p class="mut">أوامر <code>/bmad</code> بتتكتب في شات الـ AI (بعض الأدوات بتستخدم <code>$bmad</code> أو الاسم من غير علامة). أوامر <code>git</code> و <code>npx</code> في الـ Terminal.</p>
+
+<h2 id="v6">البدء بـ v6.12.4 من الصفر</h2>
+<div class="box"><p>محتاج Node.js 20.12 أو أحدث، وPython 3.10 أو أحدث مع uv، وأداة AI زي Claude Code أو Cursor أو Codex. اكتب في الـ Terminal:</p><div id="i6"></div><p>وبعدها في شات الـ AI اكتب <code>/bmad-help</code>.</p></div>
+<details><summary>تعديل بسيط أو Bug</summary><p><code>bmad-help</code> ثم <code>bmad-build</code> ثم <code>bmad-code-review</code></p></details>
+<details><summary>ميزة في مشروع موجود</summary><p><code>bmad-project-context</code> ثم <code>bmad-spec</code> ثم <code>bmad-build</code> ثم <code>bmad-code-review</code></p></details>
+<details><summary>مشروع جديد (مثال: موقع Roadmap)</summary><p>بالترتيب: <code>bmad-product-brief</code>، <code>bmad-prd</code>، <code>bmad-ux</code>، <code>bmad-architecture</code>، <code>bmad-create-epics-and-stories</code>، <code>bmad-sprint-planning</code> (بيفحص الجاهزية)، <code>bmad-build</code> لكل Story لوحدها، <code>bmad-code-review</code>.</p><div id="pr"></div></details>
+<div class="box">القواعد الذهبية: متعديلش داتابيز حية أو Secrets ومتعملش Merge أو Deploy من غير موافقتك. فرّق بين Verified و Assumed و OPEN. ونجاح الاختبارات مش إذن بالنشر.</div>
+
+<h2>كلمات هتقابلك</h2>
+<div class="box"><p><b>Bug</b>: غلطة في الموقع، زي زرار مبيشتغلش.</p><p><b>Commit</b>: حفظ نسخة من شغلك ترجعيلها لو حاجة باظت.</p><p><b>Branch</b>: نسخة جانبية تجربي فيها من غير ما تبوظي الأصلية.</p><p><b>Deploy</b>: إنك ترفعي الموقع عشان الناس تشوفه.</p><p><b>الـ AI Agent</b>: الذكاء الاصطناعي وهو لابس شخصية موظف، زي مبرمجة أو مصممة.</p></div>
+<h2 id="cmds">كل الأوامر</h2>
+<p><button type="button" data-v="6" aria-pressed="false">v6.12.4</button> <button type="button" data-v="7" aria-pressed="true">v7</button></p>
+<p id="note" class="mut"></p>
+<input type="search" id="q" placeholder="دوّر: مراجعة، اختبارات، داتابيز…" aria-label="بحث في الأوامر">
+<div id="list"></div>
+
+<h2 id="example">مثال: إضافة بحث وتصفية</h2>
+<div id="ex"></div>
+
+<h2 id="check">قبل ما تقفل أي مهمة</h2>
+<div class="box" id="ck"></div>
+<p id="res" role="status"></p>
+<footer>المصادر: دليل 6.12.4 ودليل التشغيل اليومي 7.2.1، وقوايم الأوامر من توثيق BMad الرسمي.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const cmd=t=>`<div class="cmd"><span>${t}</span><button type="button">نسخ</button></div>`;
+$('pf').innerHTML=[
+['التخطيط','ملف فعلي جوه <code>_bmad-output/</code> وفيه شروط قبول (Acceptance Criteria).','الرد كلام في الشات بس، من غير ملف أو شروط قبول.'],
+['البناء <code>/bmad-agent-dev</code>','قائمة الملفات المتعدلة، ونتيجة الاختبارات، وCommit محلي، والحالة built.','قالك «شغال تمام» من غير اختبارات أو من غير أسماء الملفات.'],
+['المراجعة <code>/bmad-code-review</code>','تقرير بالمشاكل حسب الخطورة (عالية، متوسطة، بسيطة) بعد فحص الكود.','رد عام زي «الكود شكله كويس» من غير فحص الـ diff والأمان والحالات الحدية.'],
+['القفل <code>done</code>','راجعت <code>git diff</code> وجربت بنفسك واتأكدت من الاختبارات.','التذكرة لسه built ومحدش من البشر راجعها.']
+].map(a=>`<details><summary>${a[0]}</summary><p>✅ ${a[1]}</p><p>⛔ لسه مخلصش لو: ${a[2]}</p></details>`).join('');
+$('day').innerHTML=[
+['افتح المشروع','افتح Cursor أو Claude Code من جوه فولدر المشروع، وشات جديد لكل مهمة.'],
+['افحص Git','اتأكد من الـ Branch وإن مفيش شغل قديم متلخبط.',['git status','git branch --show-current']],
+['ابدأ في الشات','لو محتار اسأل. ولو المهمة صغيرة وواضحة استخدم <code>/bmad-agent-dev</code> واشرحها بدقة.',["/bmad What's next for this project?"]],
+['راجع النتيجة','شوف الملفات، وشغّل <code>git diff</code>، وجرب التعديل بنفسك.'],
+['اقفل بأمان','اعمل Push أو PR بعد موافقتك، وبعدها اطلب من <code>/bmad-agent-po</code> يحوّل التذكرة لـ done.']
+].map((s,i)=>`<div class="box"><b>${i+1}. ${s[0]}</b><p>${s[1]}</p>${(s[2]||[]).map(cmd).join('')}</div>`).join('');
+const E=Object.fromEntries(`help|لو تايهة ومش عارفة تعملي إيه، بيبص على مشروعك ويقولك «اعملي دي دلوقتي».
+/bmad|زي موظف الاستقبال: اسأليه أي حاجة وهو يقولك تستخدمي أنهي أمر.
+/bmad setup|بيجهز BMad جوه مشروعك أول مرة، أو يظبطه بعد التحديث.
+/bmad status|بيقولك إيه اللي متسطب عندك وإصداره كام.
+/bmad migrate method|لو مشروعك كان على v6، بينقله للنظام الجديد. خدي نسخة احتياطية قبلها.
+advanced-elicitation|لو الرد مش عاجبك، بيخليه يفكر تاني بطريقة أعمق ويحسنه.
+review|بيبص على كود أو ملف مكتوب ويطلعلك اللي فيه غلط أو ناقص.
+customize|لو عايزة الأوامر تشتغل على مزاجك، مثلًا ترد بالعربي دايمًا.
+brainstorming|مش لاقية أفكار؟ بيقعد يطلع معاكي أفكار كتير.
+deep-recon|بيدور على النت بدالك ويجيبلك المعلومة ومعاها مصدرها.
+forge-idea|بيسألك أسئلة رخمة عن فكرتك عشان تعرفي تستاهل ولا لأ.
+party-mode|بيجمع كذا «موظف» في قعدة واحدة يتناقشوا وإنتي تسمعي وتقرري.
+facilitate|بيكتب معاكي ملف منظم من قالب جاهز، ويسألك عن كل جزء.
+shard-pro|عندك ملف طويل أوي؟ بيقسمه حتت صغيرة عشان الـ AI مايتوهش.
+distill|بياخد كلام كتير (شات أو اجتماع) ويطلعلك الزتونة.
+agent-analyst|اسمها Mary: تقعد معاكي لما الفكرة لسه مش واضحة، وتفهمك إنتي عايزة إيه بالظبط.
+agent-pm|اسمه John: يكتب ورقة فيها الموقع هيعمل إيه ومش هيعمل إيه.
+agent-po|اسمها Sofia: تاخد الشغل الكبير وتقطعه حتت صغيرة، وتقولك تبدأي بأنهي واحدة.
+agent-ux-designer|اسمها Sally: ترسم معاكي الشاشات شكلها إيه والمستخدم يدوس فين.
+agent-architect|اسمه Winston: المهندس اللي يقرر هنبني بإيه والبيانات هتتحفظ فين.
+agent-dev|اسمها Amelia: المبرمجة اللي بتكتب الكود وتصلح الأخطاء وتجربه.
+project-context|بيقرا مشروعك ويكتب «دليل البيت»: ماشيين إزاي، عشان الـ AI مايخترعش على مزاجه.
+product-brief|صفحة صغيرة: الموقع ده لمين، وبيحل أنهي مشكلة، وأول نسخة فيها إيه.
+prfaq|تتخيلي إن المنتج نزل خلاص وتردي على أسئلة الناس، عشان تعرفي لو الفكرة ناقصة.
+prd|قايمة بكل حاجة الموقع لازم يعملها، واحدة واحدة.
+spec|ورقة قصيرة بالتعديل اللي عايزاه قبل ما حد يلمس الكود.
+ux|يوصف كل شاشة: وهي بتحمّل، ولو حصل غلط، ولو مفيهاش حاجة.
+architecture|الرسمة الهندسية للمشروع قبل البنا: الأدوات والملفات والبيانات.
+create-epics-and-stories|يقطع المشروع لمهام صغيرة، كل مهمة تتعمل وتتجرب لوحدها.
+sprint-planning|يتأكد إن الورق كامل، ويرتب المهام: دي الأول وبعدين دي.
+correct-course|غيرتي رأيك في نص الشغل؟ بيقولك إيه اللي هيتأثر وتعملي إيه.
+build|ينفذ مهمة واحدة: يكتب الكود ويجربه. بصي على النتيجة بنفسك بعده.
+build-auto|ينفذ لوحده من غير ما يسألك. خطر على المبتدئين، وراجعي وراه كويس.
+code-review|حد تاني يبص على الكود ويقولك فيه غلط أو ثغرة فين.
+walkthrough|يمشي معاكي على التعديلات حتة حتة ويفهمك اتغير إيه وليه.
+qa-generate-e2e-tests|يكتب اختبارات تجرب الموقع أوتوماتيك كأنها مستخدم حقيقي.
+retrospective|بعد ما تخلصوا: إيه اللي مشي حلو وإيه اللي نعمله أحسن المرة الجاية.
+testarch-test-design|يقرر نختبر إيه الأول: الحاجات اللي لو باظت هتعمل مشكلة كبيرة.
+testarch-framework|يسطب ويجهز الأدوات اللي هنختبر بيها.
+testarch-atdd|يكتب الاختبار قبل الكود، عشان نعرف «صح» يعني إيه من الأول.
+testarch-automate|يخلي الاختبارات تتعمل لوحدها بدل ما تجربي بإيدك كل مرة.
+testarch-ci|يخلي الاختبارات تشتغل لوحدها كل ما ترفعي كود جديد.
+testarch-trace|يتأكد إن كل طلب طلبتيه ليه اختبار.
+testarch-nfr|يشوف الموقع سريع وآمن ويستحمل ضغط ولا لأ.
+testarch-test-review|يراجع الاختبارات نفسها: بتختبر بجد ولا شكل وخلاص.
+founder-agent-advisor|اسمها Nadia: تساعدك لو عندك فكرة شركة، في خطتها وفلوسها.
+creative-agent-director|اسمها Clio: تساعدك تكتبي مقالات وسكريبتات بأسلوبك.
+toolsmith|يساعدك تعملي أوامر جديدة خاصة بيكي.
+eval|يجرب الأوامر اللي عملتيها ويشوف شغالة كويس ولا لأ.`.split('\n').map(l=>l.split('|')));
+const V={6:`#الأساسية
+help|بيرشحلك الخطوة الجاية
+advanced-elicitation|مراجعة تانية أعمق للرد
+review|مراجعة كود أو مستند من زوايا مختلفة
+customize|تعديل سلوك الوكلاء
+brainstorming|توليد أفكار
+deep-recon|بحث بمصادر
+forge-idea|اختبار الفكرة بأسئلة صعبة
+party-mode|نقاش بين كذا وكيل
+#الوكلاء
+agent-analyst|Mary محللة الأعمال
+agent-pm|John مدير المنتج
+agent-architect|Winston المعماري
+agent-dev|Amelia المطورة
+agent-ux-designer|Sally مصممة التجربة
+#التخطيط
+product-brief|ملخص المنتج
+prfaq|اختبار الفكرة من منظور العميل
+prd|المتطلبات
+spec|مواصفات مختصرة
+ux|تجربة المستخدم والتصميم
+architecture|القرارات المعمارية
+create-epics-and-stories|تقسيم الشغل لقصص
+sprint-planning|فحص الجاهزية ومتابعة القصص
+correct-course|تغيير كبير في نص الـ Sprint
+project-context|إعداد AGENTS.md
+#التنفيذ والمراجعة
+build|تنفيذ مهمة
+build-auto|تنفيذ آلي من غير تدخل
+code-review|مراجعة الكود
+walkthrough|مراجعة التعديل معاك خطوة خطوة
+qa-generate-e2e-tests|اختبارات API و E2E
+retrospective|مراجعة نهاية الـ Epic
+#TEA (وحدة اختيارية)
+testarch-test-design|خطة الاختبار حسب المخاطر
+testarch-framework|تجهيز أدوات الاختبار
+testarch-atdd|اختبارات القبول قبل الكود
+testarch-automate|أتمتة الاختبارات
+testarch-ci|الاختبارات في الـ CI
+testarch-trace|ربط المتطلبات بالاختبارات
+testarch-nfr|المتطلبات غير الوظيفية
+testarch-test-review|مراجعة جودة الاختبارات`,
+7:`#إدارة BMad
+/bmad|المساعد المركزي
+/bmad setup|إعداد المشروع أو تحديثه
+/bmad status|حالة الوحدات
+/bmad migrate method|ترحيل مشروع v6
+#الأساسية
+advanced-elicitation|مراجعة أعمق (أو اكتب AE)
+review|مراجعة كود أو مستند
+customize|تخصيص الأوامر
+brainstorming|توليد أفكار
+deep-recon|بحث بمصادر
+forge-idea|اختبار الفكرة
+facilitate|كتابة المستندات من قوالب
+party-mode|نقاش بين الوكلاء
+shard-pro|تنظيم المستندات الطويلة
+distill|تلخيص المحادثات والتقارير
+#الوكلاء
+agent-analyst|Mary للأفكار والبحث
+agent-pm|John للمتطلبات
+agent-po|Sofia للتذاكر والقصص
+agent-ux-designer|Sally للتصميم
+agent-architect|Winston للمعمارية
+agent-dev|Amelia للتنفيذ (وضع auto للتنفيذ الآلي)
+#الشغل
+project-context|إعداد AGENTS.md
+code-review|مراجعة الكود
+walkthrough|مراجعة التعديل معاك
+retrospective|مراجعة نهاية الشغل
+build|قديم: استخدم agent-dev في الأحدث
+build-auto|قديم: استخدم agent-dev auto
+qa-generate-e2e-tests|من دليل 7.2.1، ومش في القايمة الأحدث
+#وحدات اختيارية
+founder-agent-advisor|Nadia لمستندات الشركات الناشئة
+creative-agent-director|Clio للكتابة والمحتوى
+toolsmith|Smithy لبناء Skills
+eval|تقييم الـ Skills`};
+const N={6:'اكتب الأمر في شات الـ AI. أسماء TEA حسب تثبيتك، اتأكد بـ /bmad-help.',7:'تنبيه: من 7.3 بقى agent-dev هو المسؤول عن التنفيذ بدل build. التثبيت: npx bmad-method (محتاج Node.js 22+ و uv مع Python 3.11+).'};
+let v=7;
+function draw(){const q=$('q').value.trim().toLowerCase();let h='',g='';
+V[v].split('\n').forEach(l=>{if(l[0]=='#'){g=l.slice(1);return}const[n,d]=l.split('|');const c=n[0]=='/'?n:'/bmad-'+n;
+if((c+d+g).toLowerCase().includes(q)){if(!h.includes('>'+g+'<'))h+=`<h3>${g}</h3>`;h+=`<div class="box">${cmd(c)}<p>${E[n]||d}</p></div>`}});
+$('list').innerHTML=h||'<p>مفيش نتيجة، جرب كلمة تانية.</p>';$('note').textContent=N[v]}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{v=+b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x==b));draw()});
+$('i6').innerHTML=cmd('npx bmad-method@6.12.4 install');
+$('pr').innerHTML=cmd('/bmad-product-brief حدد ملخص موقع Roadmap Dev تفاعلي بالعربي والإنجليزي (Dark Mode) فيه أقسام مرقمة، بحث، عداد تقدم، نقطة عشوائية، وشرح واختبار 30 سؤال لكل قسم. افصل المؤكد عن المقترح.')+cmd('افحص المشروع الحالي قراءة فقط. وضح المعمارية والملفات الأساسية وحفظ البيانات والمخاطر. ممنوع تعدل أي ملف أو تشغل migrations.');
+$('q').oninput=draw;draw();
+$('ex').innerHTML=[
+['جهّز الأرض (Terminal)',['git status','git branch --show-current'],'Branch صح ومفيش تعديلات قديمة.'],
+['جهّز السياق',['/bmad status','/bmad-project-context'],'AGENTS.md فيه قواعد مشروعك الحقيقية.'],
+['خطط التذكرة',['/bmad-agent-po عايز أضيف ميزة البحث والتصفية في صفحة العناصر. قسمها لتذكرة Story واضحة فيها شروط قبول وقولي جاهزة للتنفيذ ولا لأ.'],'ملف تذكرة زي story-filter-search.md بشروط قبول.'],
+['نفّذ',['/bmad-agent-dev نفذ تذكرة البحث والتصفية الموجودة في _bmad-output/. حافظ على تصميم المشروع، متغيرش الداتابيز، شغل الاختبارات واعمل Commit Local بعد النجاح.'],'الملفات المتعدلة ونتيجة الاختبارات، والحالة built.'],
+['راجع وافهم',['/bmad-code-review','/bmad-walkthrough'],'تقرير واضح، وإنت جربت البحث في المتصفح.'],
+['اعتمد',['/bmad-agent-po راجعت التعديلات وجربتها بنفسي والاختبارات نجحت. اقفل التذكرة وحوّل حالتها إلى done.'],'الحالة done، وبعدها Push أو Pull Request.']
+].map((s,i)=>`<details${i?'':' open'}><summary>${i+1}. ${s[0]}</summary>${s[1].map(cmd).join('')}<p>✅ ${s[2]}</p></details>`).join('');
+const K=['شوفت الملفات المتغيرة ومفيش حاجة بره المطلوب','الاختبارات اتشغلت فعلًا ونتيجتها قدامي','مفيش تعديل في داتابيز حية أو Secrets أو Merge/Push من غير إذني','راجعت git diff وفهمت التغيير'];
+$('ck').innerHTML=K.map(k=>`<label><input type="checkbox">${k}</label>`).join('');
+function upd(){const n=$('ck').querySelectorAll(':checked').length,all=n==K.length;$('res').className=all?'ok':'';
+$('res').textContent=all?'جاهز: اطلب من Sofia تحوّل التذكرة من built إلى done.':`فاضل ${K.length-n} من ${K.length} قبل القفل.`}
+$('ck').onchange=upd;upd();
+const P={7:[['agent-dev','code-review'],['project-context','agent-po','agent-dev','code-review'],['agent-analyst','agent-pm','agent-ux-designer','agent-architect','agent-po','agent-dev','code-review','retrospective']],
+6:[['help','build','code-review'],['project-context','spec','build','code-review'],['product-brief','prd','ux','architecture','create-epics-and-stories','sprint-planning','build','code-review','retrospective']]};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const key=()=>'bmad-'+$('wv').value+'-'+$('wt').value;
+function wiz(){const l=P[$('wv').value][$('wt').value],done=store.get(key());
+$('wp').innerHTML=l.map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${done.includes(i)?'checked':''}>الخطوة ${i+1}</label><div class="cmd"><span></span><button type="button">نسخ</button></div><p class="mut">${E[c]}</p>`).join('');
+$('wp').querySelectorAll('.cmd span').forEach((e,i)=>e.textContent='/bmad-'+l[i]);
+$('wg').max=l.length;$('wg').value=done.length}
+$('wv').onchange=$('wt').onchange=wiz;
+$('wp').onchange=()=>{const a=[...$('wp').querySelectorAll(':checked')].map(x=>+x.dataset.i);store.set(key(),a);$('wg').value=a.length};wiz();
+$('th').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'};
+document.addEventListener('click' ,e=>{const b=e.target.closest('.cmd button');if(!b)return;
+const s=b.previousElementSibling,done=t=>{b.textContent=t;setTimeout(()=>b.textContent='نسخ',1500)};
+const sel=()=>{getSelection().selectAllChildren(s);done('انسخ المحدد')};
+navigator.clipboard?navigator.clipboard.writeText(s.textContent).then(()=>done('اتنسخ'),sel):sel()});
+</script>
+</body>
+</html>
